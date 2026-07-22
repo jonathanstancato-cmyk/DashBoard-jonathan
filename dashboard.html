@@ -6,41 +6,40 @@
 <title>Dashboard — Jonathan Winflex</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;background:#f5f5f3;color:#1a1a1a;height:100vh;display:flex;flex-direction:column}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;background:#f5f5f3;color:#1a1a1a;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .da{display:flex;flex:1;overflow:hidden}
 /* SIDEBAR */
-.sb{width:210px;flex-shrink:0;background:#fff;border-right:1px solid #e8e8e6;display:flex;flex-direction:column;overflow-y:auto}
-.sb-logo{padding:16px 14px 14px;border-bottom:1px solid #e8e8e6}
-.sb-logo .lg{font-size:16px;font-weight:700;color:#1a1a1a}
+.sb{width:205px;flex-shrink:0;background:#fff;border-right:1px solid #e8e8e6;display:flex;flex-direction:column;overflow-y:auto}
+.sb-logo{padding:14px 14px 12px;border-bottom:1px solid #e8e8e6}
+.sb-logo .lg{font-size:16px;font-weight:700}
 .sb-logo .ls{font-size:11px;color:#999;margin-top:1px}
-.sb-section{font-size:10px;font-weight:700;color:#bbb;letter-spacing:.07em;padding:12px 14px 4px;text-transform:uppercase}
+.sb-section{font-size:10px;font-weight:700;color:#bbb;letter-spacing:.07em;padding:12px 14px 3px;text-transform:uppercase}
 .sb-item{display:flex;align-items:center;gap:8px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:500;color:#555;border:none;background:none;width:100%;text-align:left;transition:all .12s}
 .sb-item:hover{background:#f5f5f3;color:#1a1a1a}
 .sb-item.active{background:#EBF5FB;color:#1a6faf;font-weight:600}
-.sb-item .ic{font-size:15px;width:18px;text-align:center}
 .sb-cnt{font-size:10px;font-weight:700;background:#f0f0ee;border-radius:99px;padding:1px 7px;margin-left:auto;color:#777}
 .sb-cnt.red{background:#fee2e2;color:#991b1b}
-.sb-cnt.orange{background:#fef3c7;color:#92400e}
+.sb-cnt.green{background:#dcfce7;color:#166534}
 .sb-footer{margin-top:auto;padding:12px 14px;border-top:1px solid #e8e8e6;font-size:11px;color:#999}
 .sb-footer strong{display:block;font-size:12px;color:#1a1a1a;margin-bottom:1px}
-.sb-date{font-size:11px;color:#aaa;padding:4px 14px 8px}
+.sb-date{font-size:10px;color:#bbb;padding:3px 14px 6px}
 /* MAIN */
 .main{flex:1;overflow-y:auto;padding:1.5rem}
 .page{display:none}.page.active{display:block}
 .pg-title{font-size:20px;font-weight:700;margin-bottom:2px}
 .pg-sub{font-size:12px;color:#888;margin-bottom:1rem}
-/* ALERTAS */
-.alerts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
-.alert{font-size:11px;font-weight:600;padding:5px 12px;border-radius:8px;display:flex;align-items:center;gap:5px}
-.alert-warn{background:#fef3c7;color:#92400e}
-.alert-red{background:#fee2e2;color:#991b1b}
-.alert-green{background:#dcfce7;color:#166534}
 /* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
-.stat{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:14px 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.stat{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px}
 .stat .sl{font-size:11px;color:#888;margin-bottom:4px}
-.stat .sv{font-size:24px;font-weight:700}
+.stat .sv{font-size:22px;font-weight:700}
 .stat .ss{font-size:11px;color:#aaa;margin-top:2px}
+/* HOY */
+.hoy-section{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:1.25rem}
+.hoy-title{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.hoy-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0ee;font-size:12px}
+.hoy-item:last-child{border-bottom:none}
+.freq-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 /* BOTONES */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:12px;font-weight:500;cursor:pointer;color:#1a1a1a;transition:background .12s}
 .btn:hover{background:#f5f5f3}
@@ -49,27 +48,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .btn-sm{padding:4px 10px;font-size:11px}
 .btn-danger{color:#991b1b;border-color:#fca5a5}
 .btn-danger:hover{background:#fef2f2}
-/* FILTROS */
 .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
 .sec-title{font-size:14px;font-weight:700}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filter-btn{font-size:11px;padding:4px 11px;border-radius:99px;border:1px solid #ddd;background:#fff;cursor:pointer;color:#666;font-weight:500;transition:all .12s}
-.filter-btn:hover{background:#f5f5f3}
-.filter-btn.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 /* TARJETAS */
-.tarea-card{background:#fff;border:1px solid #e8e8e6;border-radius:10px;margin-bottom:8px;overflow:hidden;transition:border-color .15s}
-.tarea-card:hover{border-color:#ccc}
+.tarea-card{border:1px solid #e8e8e6;border-radius:10px;margin-bottom:8px;overflow:hidden;transition:all .2s}
+.tarea-card.activa{background:#fff}
+.tarea-card.avanzada{background:#FFFBEB;border-color:#F0C84A}
+.tarea-card.urgente{background:#FEF2F2;border-color:#FCA5A5}
 .tarea-head{display:flex;align-items:center;padding:11px 14px;gap:10px;cursor:pointer;flex-wrap:wrap}
-.tarea-head:hover{background:#fafaf8}
-.t-num{font-size:11px;color:#bbb;font-weight:700;min-width:24px}
+.tarea-head:hover{filter:brightness(0.97)}
+.t-num{font-size:11px;color:#bbb;font-weight:700;min-width:22px}
 .t-main{flex:1;min-width:120px}
-.t-name{font-size:13px;font-weight:600}
-.t-contact{font-size:11px;color:#888;margin-top:2px;display:flex;align-items:center;gap:4px}
-.t-estado{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap}
-.st-activa{background:#dbeafe;color:#1e40af}
-.st-avanzada{background:#fef3c7;color:#92400e}
-.st-urgente{background:#fee2e2;color:#991b1b}
-.st-finalizada{background:#dcfce7;color:#166534}
+.t-name{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.revisar-badge{font-size:10px;font-weight:700;background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:99px}
+.t-meta{font-size:11px;color:#888;margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.medio-badge{font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:#f0f0ee;color:#555}
+.freq-badge{font-size:10px;font-weight:500;padding:1px 6px;border-radius:99px}
+.freq-D{background:#dbeafe;color:#1e40af}
+.freq-S{background:#dcfce7;color:#166534}
+.freq-M{background:#fef3c7;color:#92400e}
+.freq-Q{background:#ede9fe;color:#4c1d95}
+.freq-A{background:#fee2e2;color:#991b1b}
+.t-lbl{font-size:10px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.lbl-activa{background:#f0f0ee;color:#555}
+.lbl-avanzada{background:#fef3c7;color:#92400e}
+.lbl-urgente{background:#fee2e2;color:#991b1b}
 .chevron{font-size:18px;color:#ccc;transition:transform .15s;user-select:none}
 .chevron.open{transform:rotate(180deg)}
 .tarea-body{display:none;border-top:1px solid #f0f0ee;padding:12px 14px}
@@ -78,15 +81,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .obs-item{background:#f9f9f7;border-radius:7px;padding:8px 10px;margin-bottom:5px;font-size:12px;line-height:1.5}
 .obs-date{font-size:10px;color:#aaa;margin-bottom:2px;font-weight:500}
 .obs-add{display:flex;gap:6px;margin-bottom:10px}
-.obs-add input{flex:1;border:1px solid #e0e0e0;border-radius:7px;padding:6px 10px;font-size:12px;background:#fff;outline:none}
+.obs-add input{flex:1;border:1px solid #e0e0e0;border-radius:7px;padding:7px 10px;font-size:12px;background:#fff;outline:none}
 .obs-add input:focus{border-color:#3b82f6}
 .t-foot{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid #f0f0ee}
 .estado-sel{font-size:12px;border:1px solid #ddd;border-radius:7px;padding:5px 8px;background:#fff;cursor:pointer;outline:none}
 /* HISTORIAL */
-.hist-card{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:8px;opacity:0.72}
-.hist-badge{font-size:10px;font-weight:700;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:99px}
+.hist-card{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:8px;opacity:0.7}
 /* MODAL */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);display:none;align-items:flex-start;justify-content:center;padding-top:60px;z-index:100}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);display:none;align-items:flex-start;justify-content:center;padding-top:50px;z-index:100}
 .overlay.open{display:flex}
 .mcard{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:18px;width:340px;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.12)}
 .mcard h3{font-size:15px;font-weight:700;margin-bottom:14px}
@@ -94,19 +96,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .mf label{font-size:11px;font-weight:600;color:#555}
 .mf input,.mf select,.mf textarea{border:1px solid #ddd;border-radius:7px;padding:8px 10px;font-size:13px;background:#fff;color:#1a1a1a;width:100%;font-family:inherit;outline:none}
 .mf input:focus,.mf select:focus,.mf textarea:focus{border-color:#3b82f6}
-.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.check-group{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0}
+.check-item{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;user-select:none}
+.check-item input{width:14px;height:14px;cursor:pointer}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .empty{text-align:center;padding:2.5rem 1rem;color:#aaa;background:#fff;border:1px solid #e8e8e6;border-radius:10px;font-size:13px}
-@media(max-width:640px){
-  .sb{width:180px}
+@media(max-width:580px){
+  .sb{width:170px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .pg-title{font-size:16px}
-}
-@media(max-width:480px){
-  .da{flex-direction:column}
-  .sb{width:100%;flex-direction:row;flex-wrap:wrap;overflow-x:auto;height:auto}
-  .sb-logo,.sb-section,.sb-footer,.sb-date{display:none}
-  .sb-item{padding:8px 12px;flex-shrink:0}
-  .main{padding:1rem}
 }
 </style>
 </head>
@@ -119,26 +117,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
     <div class="ls">Panel de Jonathan</div>
   </div>
   <div class="sb-date" id="sb-date"></div>
-
   <div class="sb-section">Tareas</div>
-  <button class="sb-item active" onclick="showPage('activas',this)">
-    <span class="ic">📋</span> Activas
-    <span class="sb-cnt red" id="cnt-activas">0</span>
+  <button class="sb-item active" onclick="showPage('hoy',this)">
+    <span>📅</span> Hoy
+    <span class="sb-cnt red" id="cnt-hoy">0</span>
   </button>
-  <button class="sb-item" onclick="showPage('avanzadas',this)">
-    <span class="ic">⏳</span> Avanzadas
-    <span class="sb-cnt orange" id="cnt-avanzadas">0</span>
+  <button class="sb-item" onclick="showPage('activas',this)">
+    <span>📋</span> Todas las tareas
+    <span class="sb-cnt" id="cnt-activas">0</span>
   </button>
   <button class="sb-item" onclick="showPage('historial',this)">
-    <span class="ic">✅</span> Historial
-    <span class="sb-cnt" id="cnt-hist">0</span>
+    <span>✅</span> Historial
+    <span class="sb-cnt green" id="cnt-hist">0</span>
   </button>
-
-  <div class="sb-section" style="margin-top:8px">Resumen</div>
-  <button class="sb-item" onclick="showPage('dashboard',this)">
-    <span class="ic">📊</span> Dashboard
-  </button>
-
   <div class="sb-footer">
     <strong>Jonathan</strong>
     Jefe de fábrica · Winflex
@@ -148,36 +139,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 <!-- MAIN -->
 <div class="main">
 
-  <!-- DASHBOARD -->
-  <div id="page-dashboard" class="page">
-    <div class="pg-title">Dashboard</div>
-    <div class="pg-sub">Resumen general de tus tareas activas</div>
-    <div class="alerts" id="dash-alerts"></div>
+  <!-- HOY -->
+  <div id="page-hoy" class="page active">
+    <div class="pg-title">Buen día, Jonathan 👋</div>
+    <div class="pg-sub" id="fecha-hoy"></div>
     <div class="stats" id="dash-stats"></div>
-    <div class="sec-title" style="margin-bottom:8px">Tareas recientes</div>
-    <div id="dash-preview"></div>
+    <div class="hoy-section">
+      <div class="hoy-title">📅 Tareas a revisar hoy</div>
+      <div id="hoy-list"></div>
+    </div>
+    <div class="top-row">
+      <div class="sec-title">Todas las tareas activas</div>
+      <button class="btn btn-primary" onclick="openModal()">+ Nueva tarea</button>
+    </div>
+    <div id="hoy-all"></div>
   </div>
 
-  <!-- ACTIVAS -->
-  <div id="page-activas" class="page active">
-    <div class="pg-title">Tareas activas</div>
-    <div class="pg-sub">Las que tenés en curso ahora mismo</div>
+  <!-- TODAS -->
+  <div id="page-activas" class="page">
+    <div class="pg-title">Todas las tareas</div>
+    <div class="pg-sub">Activas y en progreso</div>
     <div class="top-row">
-      <div class="filters" id="filters-activas">
-        <button class="filter-btn active" onclick="setFilter('activas','',this)">Todas</button>
-        <button class="filter-btn" onclick="setFilter('activas','activa',this)">🔵 Activa</button>
-        <button class="filter-btn" onclick="setFilter('activas','urgente',this)">🔴 Urgente</button>
-      </div>
+      <div></div>
       <button class="btn btn-primary" onclick="openModal()">+ Nueva tarea</button>
     </div>
     <div id="list-activas"></div>
-  </div>
-
-  <!-- AVANZADAS -->
-  <div id="page-avanzadas" class="page">
-    <div class="pg-title">Tareas avanzadas</div>
-    <div class="pg-sub">Con progreso registrado, cerca de finalizar</div>
-    <div id="list-avanzadas"></div>
   </div>
 
   <!-- HISTORIAL -->
@@ -186,22 +172,38 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
     <div class="pg-sub">Registro completo de tareas finalizadas</div>
     <div id="list-historial"></div>
   </div>
-
 </div>
 </div>
 
-<!-- MODAL NUEVA TAREA -->
+<!-- MODAL -->
 <div class="overlay" id="overlay">
   <div class="mcard">
     <h3>Nueva tarea</h3>
     <div class="mf"><label>Título de la tarea</label><input id="m-title" placeholder="ej: Revisión laminadora"></div>
     <div class="mf"><label>Contacto / Responsable</label><input id="m-contact" placeholder="ej: Agustín"></div>
     <div class="mf"><label>Teléfono</label><input id="m-tel" type="tel" placeholder="ej: 11-1234-5678"></div>
+    <div class="mf">
+      <label>Medio de contacto (podés elegir varios)</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" value="📞 Llamado" class="m-medio"> 📞 Llamado</label>
+        <label class="check-item"><input type="checkbox" value="💬 WhatsApp" class="m-medio"> 💬 WhatsApp</label>
+        <label class="check-item"><input type="checkbox" value="📧 Mail" class="m-medio"> 📧 Mail</label>
+      </div>
+    </div>
+    <div class="mf"><label>Frecuencia de revisión</label>
+      <select id="m-freq">
+        <option value="D">📅 Diaria</option>
+        <option value="S" selected>📅 Semanal</option>
+        <option value="Q">📅 Quincenal</option>
+        <option value="M">📅 Mensual</option>
+        <option value="A">📅 Anual</option>
+      </select>
+    </div>
     <div class="mf"><label>Observación inicial</label><textarea id="m-obs" rows="2" placeholder="Descripción de la tarea..."></textarea></div>
     <div class="mf"><label>Estado</label>
       <select id="m-estado">
-        <option value="activa">🔵 Activa</option>
-        <option value="avanzada">⏳ Avanzada</option>
+        <option value="activa">⬜ Activa</option>
+        <option value="avanzada">🟡 Avanzada</option>
         <option value="urgente">🔴 Urgente</option>
       </select>
     </div>
@@ -213,61 +215,83 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 </div>
 
 <script>
-let tareas=[], openId=null, filterActivas='';
+const FREQ_LABEL={D:'Diaria',S:'Semanal',M:'Mensual',Q:'Quincenal',A:'Anual'};
+const FREQ_DAYS={D:1,S:7,M:30,Q:15,A:365};
+let tareas=[], openId=null;
 
 function load(){
-  try{tareas=JSON.parse(localStorage.getItem('wf_dash_tar')||'[]');}catch(e){tareas=[];}
+  try{tareas=JSON.parse(localStorage.getItem('wf_v3_tar')||localStorage.getItem('wf_dash_tar')||'[]');}catch(e){tareas=[];}
   if(!tareas.length) tareas=[
-    {id:'ta1',title:'Seguimiento pedido Molinos',contact:'Molinos SA',tel:'011-4444-1234',estado:'activa',obs:[{date:hoy(),txt:'Pedido recibido. Pendiente confirmación de stock PET.'}]},
-    {id:'ta2',title:'Reparación chiller',contact:'Técnico refrigeración',tel:'11-5555-9988',estado:'urgente',obs:[{date:hoy(),txt:'Fuga de gas R22 detectada. Cargando gas.'}]},
-    {id:'ta3',title:'Entrega bobinas Chivilcoy',contact:'Agustín',tel:'11-3333-7766',estado:'avanzada',obs:[{date:hoy(),txt:'Carga lista. Falta coordinar transporte.'}]},
-    {id:'ta4',title:'Auditoría calidad Dantelli',contact:'Dantelli',tel:'011-4567-8900',estado:'avanzada',obs:[{date:hoy(),txt:'Muestras enviadas. Esperando resultado.'}]},
+    {id:'ta1',title:'Seguimiento pedido Molinos',contact:'Molinos SA',tel:'011-4444-1234',medios:['📞 Llamado','💬 WhatsApp'],freq:'S',estado:'activa',lastRev:toISO(new Date()),obs:[{date:hoy(),txt:'Pedido recibido. Pendiente confirmación stock PET.'}]},
+    {id:'ta2',title:'Reparación chiller',contact:'Técnico refrigeración',tel:'11-5555-9988',medios:['📞 Llamado'],freq:'D',estado:'urgente',lastRev:toISO(new Date()),obs:[{date:hoy(),txt:'Fuga de gas R22 detectada.'}]},
+    {id:'ta3',title:'Entrega bobinas Chivilcoy',contact:'Agustín',tel:'11-3333-7766',medios:['💬 WhatsApp'],freq:'S',estado:'avanzada',lastRev:toISO(addDays(toISO(new Date()),-8)),obs:[{date:hoy(),txt:'Carga lista. Falta coordinar transporte.'}]},
   ];
-  // fecha sidebar
   const now=new Date();
-  document.getElementById('sb-date').textContent=now.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).toUpperCase();
+  document.getElementById('fecha-hoy').textContent=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('sb-date').textContent=now.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
   renderAll();
 }
 
-function save(){try{localStorage.setItem('wf_dash_tar',JSON.stringify(tareas));}catch(e){}}
+function save(){try{localStorage.setItem('wf_v3_tar',JSON.stringify(tareas));}catch(e){}}
 function hoy(){return new Date().toLocaleDateString('es-AR')}
+function toISO(d){if(typeof d==='string')return d;return d.toISOString().split('T')[0]}
+function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d}
+function daysSince(iso){const d=new Date(iso+'T12:00:00');const h=new Date();h.setHours(0,0,0,0);return Math.floor((h-d)/86400000);}
+function debeRevisarHoy(t){if(!t.lastRev)return true;return daysSince(t.lastRev)>=FREQ_DAYS[t.freq||'S'];}
 
 function renderAll(){
-  updateCounts();
-  renderList('activas',['activa','urgente']);
-  renderList('avanzadas',['avanzada']);
+  const activas=tareas.filter(t=>t.estado!=='finalizada');
+  const fin=tareas.filter(t=>t.estado==='finalizada');
+  const revisar=activas.filter(t=>debeRevisarHoy(t));
+  document.getElementById('cnt-hoy').textContent=revisar.length;
+  document.getElementById('cnt-activas').textContent=activas.length;
+  document.getElementById('cnt-hist').textContent=fin.length;
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat"><div class="sl">Tareas activas</div><div class="sv">${activas.length}</div><div class="ss">en curso</div></div>
+    <div class="stat"><div class="sl">A revisar hoy</div><div class="sv" style="color:#991b1b">${revisar.length}</div><div class="ss">según frecuencia</div></div>
+    <div class="stat"><div class="sl">Finalizadas</div><div class="sv" style="color:#166534">${fin.length}</div><div class="ss">en historial</div></div>
+  `;
+  const hoyList=document.getElementById('hoy-list');
+  if(!revisar.length){hoyList.innerHTML='<div style="font-size:12px;color:#888;padding:6px 0">🎉 No tenés tareas pendientes de revisión hoy.</div>';}
+  else{hoyList.innerHTML=revisar.map(t=>{
+    const dias=daysSince(t.lastRev||toISO(new Date()));
+    return`<div class="hoy-item">
+      <div class="freq-dot" style="background:${t.estado==='urgente'?'#ef4444':t.estado==='avanzada'?'#f59e0b':'#3b82f6'}"></div>
+      <div style="flex:1"><span style="font-weight:600">${t.title}</span> <span style="color:#aaa">· ${t.contact}</span></div>
+      <span class="freq-badge freq-${t.freq}">${FREQ_LABEL[t.freq]}</span>
+      <span style="font-size:10px;color:#bbb">Hace ${dias}d</span>
+    </div>`;
+  }).join('');}
+  renderCards('hoy-all',activas);
+  renderCards('list-activas',activas);
   renderHist();
-  renderDash();
 }
 
-function updateCounts(){
-  document.getElementById('cnt-activas').textContent=tareas.filter(t=>['activa','urgente'].includes(t.estado)).length;
-  document.getElementById('cnt-avanzadas').textContent=tareas.filter(t=>t.estado==='avanzada').length;
-  document.getElementById('cnt-hist').textContent=tareas.filter(t=>t.estado==='finalizada').length;
-}
-
-function renderList(page,estados){
-  const list=document.getElementById('list-'+page);
-  let filtered=tareas.filter(t=>estados.includes(t.estado));
-  if(page==='activas'&&filterActivas) filtered=filtered.filter(t=>t.estado===filterActivas);
-  if(!filtered.length){list.innerHTML='<div class="empty">No hay tareas en esta sección.<br><small style="font-size:11px">Usá "+ Nueva tarea" para agregar.</small></div>';return;}
-  list.innerHTML=filtered.map((t,i)=>{
+function renderCards(id,lista){
+  const cont=document.getElementById(id);
+  if(!lista.length){cont.innerHTML='<div class="empty">No hay tareas activas.<br><small>Usá "+ Nueva tarea" para agregar.</small></div>';return;}
+  cont.innerHTML=lista.map((t,i)=>{
     const isOpen=openId===t.id;
-    const stCls=t.estado==='urgente'?'st-urgente':t.estado==='avanzada'?'st-avanzada':'st-activa';
-    const stTxt=t.estado==='urgente'?'🔴 Urgente':t.estado==='avanzada'?'⏳ Avanzada':'🔵 Activa';
-    return`<div class="tarea-card">
+    const stLbl=t.estado==='urgente'?'lbl-urgente':t.estado==='avanzada'?'lbl-avanzada':'lbl-activa';
+    const stTxt=t.estado==='urgente'?'🔴 Urgente':t.estado==='avanzada'?'🟡 Avanzada':'⬜ Activa';
+    const rev=debeRevisarHoy(t);
+    return`<div class="tarea-card ${t.estado}">
       <div class="tarea-head" onclick="toggleCard('${t.id}')">
         <div class="t-num">#${i+1}</div>
         <div class="t-main">
-          <div class="t-name">${t.title}</div>
-          <div class="t-contact">📞 ${t.contact}${t.tel?' &middot; '+t.tel:''}</div>
+          <div class="t-name">${t.title}${rev?'<span class="revisar-badge">Revisar hoy</span>':''}</div>
+          <div class="t-meta">
+            ${(t.medios||[]).map(m=>`<span class="medio-badge">${m}</span>`).join('')}
+            <span>${t.contact}${t.tel?' · '+t.tel:''}</span>
+            <span class="freq-badge freq-${t.freq||'S'}">${FREQ_LABEL[t.freq||'S']}</span>
+          </div>
         </div>
-        <span class="t-estado ${stCls}">${stTxt}</span>
+        <span class="t-lbl ${stLbl}">${stTxt}</span>
         <span class="chevron${isOpen?' open':''}">&#8964;</span>
       </div>
       ${isOpen?`<div class="tarea-body open">
         <div class="obs-list">
-          ${t.obs.length?t.obs.map(o=>`<div class="obs-item"><div class="obs-date">${o.date}</div>${o.txt}</div>`).join(''):'<p style="font-size:12px;color:#aaa;margin-bottom:6px">Sin observaciones todavía.</p>'}
+          ${t.obs&&t.obs.length?t.obs.map(o=>`<div class="obs-item"><div class="obs-date">${o.date}</div>${o.txt}</div>`).join(''):'<p style="font-size:12px;color:#aaa;margin-bottom:6px">Sin observaciones todavía.</p>'}
         </div>
         <div class="obs-add">
           <input id="obs-${t.id}" placeholder="Agregar observación o avance..." onkeydown="if(event.key==='Enter')addObs('${t.id}')">
@@ -275,10 +299,10 @@ function renderList(page,estados){
         </div>
         <div class="t-foot">
           <select class="estado-sel" onchange="cambiarEstado('${t.id}',this.value)" onclick="event.stopPropagation()">
-            <option value="activa"${t.estado==='activa'?' selected':''}>🔵 Activa</option>
-            <option value="avanzada"${t.estado==='avanzada'?' selected':''}>⏳ Avanzada</option>
+            <option value="activa"${t.estado==='activa'?' selected':''}>⬜ Activa</option>
+            <option value="avanzada"${t.estado==='avanzada'?' selected':''}>🟡 Avanzada</option>
             <option value="urgente"${t.estado==='urgente'?' selected':''}>🔴 Urgente</option>
-            <option value="finalizada"${t.estado==='finalizada'?' selected':''}>✅ Finalizada</option>
+            <option value="finalizada">✅ Finalizada</option>
           </select>
           <button class="btn btn-sm btn-danger" onclick="eliminar('${t.id}')">🗑 Eliminar</button>
         </div>
@@ -290,65 +314,38 @@ function renderList(page,estados){
 function renderHist(){
   const fin=tareas.filter(t=>t.estado==='finalizada');
   const list=document.getElementById('list-historial');
-  if(!fin.length){list.innerHTML='<div class="empty">No hay tareas finalizadas todavía.<br><small style="font-size:11px">Cuando termines una tarea va a aparecer acá con todo el historial.</small></div>';return;}
+  if(!fin.length){list.innerHTML='<div class="empty">No hay tareas finalizadas todavía.</div>';return;}
   list.innerHTML=fin.map(t=>`
     <div class="hist-card">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
         <span style="font-size:13px;font-weight:600;text-decoration:line-through;color:#aaa">${t.title}</span>
-        <span class="hist-badge">✅ Finalizada</span>
+        <span style="font-size:10px;font-weight:700;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:99px">✅ Finalizada</span>
         <button class="btn btn-sm" style="margin-left:auto" onclick="reabrir('${t.id}')">Reabrir</button>
       </div>
-      <div style="font-size:11px;color:#999;margin-bottom:6px">📞 ${t.contact}${t.tel?' &middot; '+t.tel:''}</div>
-      ${t.obs.length?`<div style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px">"${t.obs[t.obs.length-1].txt}"</div>`:''}
-      ${t.obs.length>1?`<details><summary style="font-size:11px;cursor:pointer;color:#888;margin-top:4px">Ver todas las observaciones (${t.obs.length})</summary>
+      <div style="font-size:11px;color:#999;margin-bottom:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+        ${(t.medios||[]).map(m=>`<span class="medio-badge">${m}</span>`).join('')}
+        <span>${t.contact}${t.tel?' · '+t.tel:''}</span>
+      </div>
+      ${t.obs&&t.obs.length?`<div style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px">"${t.obs[t.obs.length-1].txt}"</div>`:''}
+      ${t.obs&&t.obs.length>1?`<details><summary style="font-size:11px;cursor:pointer;color:#888">Ver todas las observaciones (${t.obs.length})</summary>
         <div style="margin-top:8px">${t.obs.map(o=>`<div class="obs-item"><div class="obs-date">${o.date}</div>${o.txt}</div>`).join('')}</div></details>`:''}
     </div>`).join('');
-}
-
-function renderDash(){
-  const act=tareas.filter(t=>t.estado==='activa').length;
-  const av=tareas.filter(t=>t.estado==='avanzada').length;
-  const urg=tareas.filter(t=>t.estado==='urgente').length;
-  const fin=tareas.filter(t=>t.estado==='finalizada').length;
-  document.getElementById('dash-stats').innerHTML=`
-    <div class="stat"><div class="sl">Tareas activas</div><div class="sv" style="color:#1e40af">${act}</div><div class="ss">en curso</div></div>
-    <div class="stat"><div class="sl">Avanzadas</div><div class="sv" style="color:#92400e">${av}</div><div class="ss">cerca de finalizar</div></div>
-    <div class="stat"><div class="sl">Urgentes</div><div class="sv" style="color:#991b1b">${urg}</div><div class="ss">requieren atención</div></div>
-    <div class="stat"><div class="sl">Finalizadas</div><div class="sv" style="color:#166534">${fin}</div><div class="ss">en historial</div></div>
-  `;
-  const alerts=[];
-  if(urg>0) alerts.push(`<span class="alert alert-red">🔴 ${urg} tarea${urg>1?'s':''} urgente${urg>1?'s':''}</span>`);
-  if(av>0) alerts.push(`<span class="alert alert-warn">⏳ ${av} tarea${av>1?'s':''} avanzada${av>1?'s':''} sin finalizar</span>`);
-  if(fin>0) alerts.push(`<span class="alert alert-green">✅ ${fin} tarea${fin>1?'s':''} finalizada${fin>1?'s':''}</span>`);
-  document.getElementById('dash-alerts').innerHTML=alerts.join('');
-  const recientes=tareas.filter(t=>t.estado!=='finalizada').slice(0,4);
-  document.getElementById('dash-preview').innerHTML=recientes.length?recientes.map(t=>{
-    const stCls=t.estado==='urgente'?'st-urgente':t.estado==='avanzada'?'st-avanzada':'st-activa';
-    const stTxt=t.estado==='urgente'?'🔴 Urgente':t.estado==='avanzada'?'⏳ Avanzada':'🔵 Activa';
-    return`<div class="tarea-card">
-      <div class="tarea-head" style="cursor:default">
-        <div class="t-main"><div class="t-name">${t.title}</div><div class="t-contact">📞 ${t.contact}${t.tel?' &middot; '+t.tel:''}</div></div>
-        <span class="t-estado ${stCls}">${stTxt}</span>
-      </div>
-    </div>`;
-  }).join(''):'<div class="empty">Sin tareas activas.</div>';
 }
 
 function toggleCard(id){openId=openId===id?null:id;renderAll();}
 
 function addObs(id){
   const inp=document.getElementById('obs-'+id);
-  const txt=(inp?.value||'').trim();
-  if(!txt)return;
+  const txt=(inp?.value||'').trim();if(!txt)return;
   const t=tareas.find(x=>x.id===id);
-  if(t){t.obs.push({date:hoy(),txt});save();renderAll();}
+  if(t){t.obs=t.obs||[];t.obs.push({date:hoy(),txt});t.lastRev=toISO(new Date());save();renderAll();}
 }
 
 function cambiarEstado(id,val){
   const t=tareas.find(x=>x.id===id);
   if(t){
     t.estado=val;
-    if(val==='finalizada') t.obs.push({date:hoy(),txt:'✅ Tarea marcada como finalizada.'});
+    if(val==='finalizada'){t.obs=t.obs||[];t.obs.push({date:hoy(),txt:'✅ Tarea marcada como finalizada.'});}
     save();openId=null;renderAll();
   }
 }
@@ -356,25 +353,33 @@ function cambiarEstado(id,val){
 function eliminar(id){if(!confirm('¿Eliminar esta tarea?'))return;tareas=tareas.filter(t=>t.id!==id);openId=null;save();renderAll();}
 function reabrir(id){const t=tareas.find(x=>x.id===id);if(t){t.estado='activa';save();renderAll();}}
 
-function setFilter(page,val,btn){
-  filterActivas=val;
-  document.querySelectorAll('#filters-activas .filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderList('activas',['activa','urgente']);
-}
-
 function openModal(){
   ['m-title','m-contact','m-tel','m-obs'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('m-freq').value='S';
   document.getElementById('m-estado').value='activa';
+  document.querySelectorAll('.m-medio').forEach(c=>c.checked=false);
   document.getElementById('overlay').classList.add('open');
   setTimeout(()=>document.getElementById('m-title').focus(),50);
 }
 function closeModal(){document.getElementById('overlay').classList.remove('open');}
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
 function saveTask(){
   const title=document.getElementById('m-title').value.trim();
   if(!title){alert('Ingresá el título de la tarea');return;}
+  const medios=[...document.querySelectorAll('.m-medio:checked')].map(c=>c.value);
   const obs=document.getElementById('m-obs').value.trim();
-  tareas.unshift({id:'t'+Date.now(),title,contact:document.getElementById('m-contact').value,tel:document.getElementById('m-tel').value,estado:document.getElementById('m-estado').value,obs:obs?[{date:hoy(),txt:obs}]:[]});
+  tareas.unshift({
+    id:'t'+Date.now(),
+    title,
+    contact:document.getElementById('m-contact').value,
+    tel:document.getElementById('m-tel').value,
+    medios,
+    freq:document.getElementById('m-freq').value,
+    estado:document.getElementById('m-estado').value,
+    lastRev:toISO(new Date()),
+    obs:obs?[{date:hoy(),txt:obs}]:[]
+  });
   save();closeModal();renderAll();
 }
 
@@ -384,9 +389,6 @@ function showPage(p,btn){
   document.getElementById('page-'+p).classList.add('active');
   if(btn)btn.classList.add('active');
 }
-
-// cerrar modal clickeando afuera
-document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
 load();
 </script>
 </body>
