@@ -8,7 +8,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;background:#f5f5f3;color:#1a1a1a;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .da{display:flex;flex:1;overflow:hidden}
-/* SIDEBAR */
 .sb{width:205px;flex-shrink:0;background:#fff;border-right:1px solid #e8e8e6;display:flex;flex-direction:column;overflow-y:auto}
 .sb-logo{padding:14px 14px 12px;border-bottom:1px solid #e8e8e6}
 .sb-logo .lg{font-size:16px;font-weight:700}
@@ -23,24 +22,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .sb-footer{margin-top:auto;padding:12px 14px;border-top:1px solid #e8e8e6;font-size:11px;color:#999}
 .sb-footer strong{display:block;font-size:12px;color:#1a1a1a;margin-bottom:1px}
 .sb-date{font-size:10px;color:#bbb;padding:3px 14px 6px}
-/* MAIN */
 .main{flex:1;overflow-y:auto;padding:1.5rem}
 .page{display:none}.page.active{display:block}
 .pg-title{font-size:20px;font-weight:700;margin-bottom:2px}
 .pg-sub{font-size:12px;color:#888;margin-bottom:1rem}
-/* STATS */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
 .stat{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px}
 .stat .sl{font-size:11px;color:#888;margin-bottom:4px}
 .stat .sv{font-size:22px;font-weight:700}
 .stat .ss{font-size:11px;color:#aaa;margin-top:2px}
-/* HOY */
 .hoy-section{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:1.25rem}
-.hoy-title{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.hoy-title{font-size:13px;font-weight:700;margin-bottom:10px}
 .hoy-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0ee;font-size:12px}
 .hoy-item:last-child{border-bottom:none}
 .freq-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-/* BOTONES */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:12px;font-weight:500;cursor:pointer;color:#1a1a1a;transition:background .12s}
 .btn:hover{background:#f5f5f3}
 .btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
@@ -50,7 +45,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .btn-danger:hover{background:#fef2f2}
 .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
 .sec-title{font-size:14px;font-weight:700}
-/* TARJETAS */
 .tarea-card{border:1px solid #e8e8e6;border-radius:10px;margin-bottom:8px;overflow:hidden;transition:all .2s}
 .tarea-card.activa{background:#fff}
 .tarea-card.avanzada{background:#FFFBEB;border-color:#F0C84A}
@@ -85,9 +79,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .obs-add input:focus{border-color:#3b82f6}
 .t-foot{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid #f0f0ee}
 .estado-sel{font-size:12px;border:1px solid #ddd;border-radius:7px;padding:5px 8px;background:#fff;cursor:pointer;outline:none}
-/* HISTORIAL */
 .hist-card{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:8px;opacity:0.7}
-/* MODAL */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);display:none;align-items:flex-start;justify-content:center;padding-top:50px;z-index:100}
 .overlay.open{display:flex}
 .mcard{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:18px;width:340px;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.12)}
@@ -101,16 +93,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .check-item input{width:14px;height:14px;cursor:pointer}
 .mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .empty{text-align:center;padding:2.5rem 1rem;color:#aaa;background:#fff;border:1px solid #e8e8e6;border-radius:10px;font-size:13px}
-@media(max-width:580px){
-  .sb{width:170px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .pg-title{font-size:16px}
-}
+/* SYNC STATUS */
+.sync-bar{position:fixed;bottom:12px;right:12px;font-size:11px;font-weight:600;padding:5px 12px;border-radius:99px;z-index:200;transition:all .3s}
+.sync-bar.ok{background:#dcfce7;color:#166534}
+.sync-bar.saving{background:#fef3c7;color:#92400e}
+.sync-bar.error{background:#fee2e2;color:#991b1b}
+@media(max-width:580px){.sb{width:160px}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <div class="da">
-<!-- SIDEBAR -->
 <div class="sb">
   <div class="sb-logo">
     <div class="lg">Winflex</div>
@@ -118,28 +110,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
   </div>
   <div class="sb-date" id="sb-date"></div>
   <div class="sb-section">Tareas</div>
-  <button class="sb-item active" onclick="showPage('hoy',this)">
-    <span>📅</span> Hoy
-    <span class="sb-cnt red" id="cnt-hoy">0</span>
-  </button>
-  <button class="sb-item" onclick="showPage('activas',this)">
-    <span>📋</span> Todas las tareas
-    <span class="sb-cnt" id="cnt-activas">0</span>
-  </button>
-  <button class="sb-item" onclick="showPage('historial',this)">
-    <span>✅</span> Historial
-    <span class="sb-cnt green" id="cnt-hist">0</span>
-  </button>
+  <button class="sb-item active" onclick="showPage('hoy',this)">📅 Hoy <span class="sb-cnt red" id="cnt-hoy">0</span></button>
+  <button class="sb-item" onclick="showPage('activas',this)">📋 Todas las tareas <span class="sb-cnt" id="cnt-activas">0</span></button>
+  <button class="sb-item" onclick="showPage('historial',this)">✅ Historial <span class="sb-cnt green" id="cnt-hist">0</span></button>
   <div class="sb-footer">
     <strong>Jonathan</strong>
     Jefe de fábrica · Winflex
   </div>
 </div>
-
-<!-- MAIN -->
 <div class="main">
-
-  <!-- HOY -->
   <div id="page-hoy" class="page active">
     <div class="pg-title">Buen día, Jonathan 👋</div>
     <div class="pg-sub" id="fecha-hoy"></div>
@@ -154,19 +133,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
     </div>
     <div id="hoy-all"></div>
   </div>
-
-  <!-- TODAS -->
   <div id="page-activas" class="page">
     <div class="pg-title">Todas las tareas</div>
     <div class="pg-sub">Activas y en progreso</div>
-    <div class="top-row">
-      <div></div>
-      <button class="btn btn-primary" onclick="openModal()">+ Nueva tarea</button>
-    </div>
+    <div class="top-row"><div></div><button class="btn btn-primary" onclick="openModal()">+ Nueva tarea</button></div>
     <div id="list-activas"></div>
   </div>
-
-  <!-- HISTORIAL -->
   <div id="page-historial" class="page">
     <div class="pg-title">Historial</div>
     <div class="pg-sub">Registro completo de tareas finalizadas</div>
@@ -175,7 +147,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 </div>
 </div>
 
-<!-- MODAL -->
+<div class="sync-bar ok" id="sync-bar">✅ Sincronizado</div>
+
 <div class="overlay" id="overlay">
   <div class="mcard">
     <h3>Nueva tarea</h3>
@@ -215,29 +188,71 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 </div>
 
 <script>
+const BIN_ID = '6a60e0adf5f4af5e29b176e4';
+const API_KEY = '$2a$10$SJcqdPu.4ghTV1pUwMBiOOaIfLYMCMIYFs2n87WGXI.xAQUCqxsgy';
+const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const HEADERS = {'Content-Type':'application/json','X-Master-Key':API_KEY,'X-Bin-Meta':false};
+
 const FREQ_LABEL={D:'Diaria',S:'Semanal',M:'Mensual',Q:'Quincenal',A:'Anual'};
 const FREQ_DAYS={D:1,S:7,M:30,Q:15,A:365};
-let tareas=[], openId=null;
+let tareas=[], openId=null, saving=false;
 
-function load(){
-  try{tareas=JSON.parse(localStorage.getItem('wf_v3_tar')||localStorage.getItem('wf_dash_tar')||'[]');}catch(e){tareas=[];}
-  if(!tareas.length) tareas=[
-    {id:'ta1',title:'Seguimiento pedido Molinos',contact:'Molinos SA',tel:'011-4444-1234',medios:['📞 Llamado','💬 WhatsApp'],freq:'S',estado:'activa',lastRev:toISO(new Date()),obs:[{date:hoy(),txt:'Pedido recibido. Pendiente confirmación stock PET.'}]},
-    {id:'ta2',title:'Reparación chiller',contact:'Técnico refrigeración',tel:'11-5555-9988',medios:['📞 Llamado'],freq:'D',estado:'urgente',lastRev:toISO(new Date()),obs:[{date:hoy(),txt:'Fuga de gas R22 detectada.'}]},
-    {id:'ta3',title:'Entrega bobinas Chivilcoy',contact:'Agustín',tel:'11-3333-7766',medios:['💬 WhatsApp'],freq:'S',estado:'avanzada',lastRev:toISO(addDays(toISO(new Date()),-8)),obs:[{date:hoy(),txt:'Carga lista. Falta coordinar transporte.'}]},
-  ];
+function syncBar(state,msg){
+  const el=document.getElementById('sync-bar');
+  el.className='sync-bar '+state;
+  el.textContent=msg;
+}
+
+async function load(){
+  syncBar('saving','⏳ Cargando...');
+  try{
+    const r=await fetch(API_URL,{headers:HEADERS});
+    const d=await r.json();
+    tareas=Array.isArray(d)?d:(d.tareas||[]);
+    syncBar('ok','✅ Sincronizado');
+  }catch(e){
+    syncBar('error','❌ Sin conexión');
+    try{tareas=JSON.parse(localStorage.getItem('wf_v3_tar')||'[]');}catch(e2){tareas=[];}
+  }
   const now=new Date();
   document.getElementById('fecha-hoy').textContent=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   document.getElementById('sb-date').textContent=now.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
   renderAll();
 }
 
-function save(){try{localStorage.setItem('wf_v3_tar',JSON.stringify(tareas));}catch(e){}}
+async function save(){
+  if(saving)return;
+  saving=true;
+  syncBar('saving','💾 Guardando...');
+  try{
+    await fetch(API_URL,{method:'PUT',headers:HEADERS,body:JSON.stringify(tareas)});
+    localStorage.setItem('wf_v3_tar',JSON.stringify(tareas));
+    syncBar('ok','✅ Sincronizado');
+  }catch(e){
+    syncBar('error','❌ Error al guardar');
+    localStorage.setItem('wf_v3_tar',JSON.stringify(tareas));
+  }
+  saving=false;
+}
+
+// Auto-refresh cada 30 segundos para ver cambios del jefe
+setInterval(async()=>{
+  try{
+    const r=await fetch(API_URL,{headers:HEADERS});
+    const d=await r.json();
+    const nuevas=Array.isArray(d)?d:(d.tareas||[]);
+    if(JSON.stringify(nuevas)!==JSON.stringify(tareas)){
+      tareas=nuevas;
+      renderAll();
+      syncBar('ok','✅ Actualizado');
+    }
+  }catch(e){}
+},30000);
+
 function hoy(){return new Date().toLocaleDateString('es-AR')}
 function toISO(d){if(typeof d==='string')return d;return d.toISOString().split('T')[0]}
-function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d}
 function daysSince(iso){const d=new Date(iso+'T12:00:00');const h=new Date();h.setHours(0,0,0,0);return Math.floor((h-d)/86400000);}
-function debeRevisarHoy(t){if(!t.lastRev)return true;return daysSince(t.lastRev)>=FREQ_DAYS[t.freq||'S'];}
+function debeRevisarHoy(t){if(!t.lastRev)return true;return daysSince(t.lastRev)>=(FREQ_DAYS[t.freq||'S']);}
 
 function renderAll(){
   const activas=tareas.filter(t=>t.estado!=='finalizada');
@@ -326,32 +341,39 @@ function renderHist(){
         ${(t.medios||[]).map(m=>`<span class="medio-badge">${m}</span>`).join('')}
         <span>${t.contact}${t.tel?' · '+t.tel:''}</span>
       </div>
-      ${t.obs&&t.obs.length?`<div style="font-size:12px;color:#555;font-style:italic;margin-bottom:6px">"${t.obs[t.obs.length-1].txt}"</div>`:''}
-      ${t.obs&&t.obs.length>1?`<details><summary style="font-size:11px;cursor:pointer;color:#888">Ver todas las observaciones (${t.obs.length})</summary>
+      ${t.obs&&t.obs.length?`<div style="font-size:12px;color:#555;font-style:italic">"${t.obs[t.obs.length-1].txt}"</div>`:''}
+      ${t.obs&&t.obs.length>1?`<details style="margin-top:6px"><summary style="font-size:11px;cursor:pointer;color:#888">Ver todas (${t.obs.length})</summary>
         <div style="margin-top:8px">${t.obs.map(o=>`<div class="obs-item"><div class="obs-date">${o.date}</div>${o.txt}</div>`).join('')}</div></details>`:''}
     </div>`).join('');
 }
 
 function toggleCard(id){openId=openId===id?null:id;renderAll();}
 
-function addObs(id){
+async function addObs(id){
   const inp=document.getElementById('obs-'+id);
   const txt=(inp?.value||'').trim();if(!txt)return;
   const t=tareas.find(x=>x.id===id);
-  if(t){t.obs=t.obs||[];t.obs.push({date:hoy(),txt});t.lastRev=toISO(new Date());save();renderAll();}
+  if(t){t.obs=t.obs||[];t.obs.push({date:hoy(),txt});t.lastRev=toISO(new Date());await save();renderAll();}
 }
 
-function cambiarEstado(id,val){
+async function cambiarEstado(id,val){
   const t=tareas.find(x=>x.id===id);
   if(t){
     t.estado=val;
     if(val==='finalizada'){t.obs=t.obs||[];t.obs.push({date:hoy(),txt:'✅ Tarea marcada como finalizada.'});}
-    save();openId=null;renderAll();
+    await save();openId=null;renderAll();
   }
 }
 
-function eliminar(id){if(!confirm('¿Eliminar esta tarea?'))return;tareas=tareas.filter(t=>t.id!==id);openId=null;save();renderAll();}
-function reabrir(id){const t=tareas.find(x=>x.id===id);if(t){t.estado='activa';save();renderAll();}}
+async function eliminar(id){
+  if(!confirm('¿Eliminar esta tarea?'))return;
+  tareas=tareas.filter(t=>t.id!==id);openId=null;await save();renderAll();
+}
+
+async function reabrir(id){
+  const t=tareas.find(x=>x.id===id);
+  if(t){t.estado='activa';await save();renderAll();}
+}
 
 function openModal(){
   ['m-title','m-contact','m-tel','m-obs'].forEach(id=>document.getElementById(id).value='');
@@ -364,23 +386,21 @@ function openModal(){
 function closeModal(){document.getElementById('overlay').classList.remove('open');}
 document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
-function saveTask(){
+async function saveTask(){
   const title=document.getElementById('m-title').value.trim();
   if(!title){alert('Ingresá el título de la tarea');return;}
   const medios=[...document.querySelectorAll('.m-medio:checked')].map(c=>c.value);
   const obs=document.getElementById('m-obs').value.trim();
   tareas.unshift({
-    id:'t'+Date.now(),
-    title,
+    id:'t'+Date.now(),title,
     contact:document.getElementById('m-contact').value,
     tel:document.getElementById('m-tel').value,
-    medios,
-    freq:document.getElementById('m-freq').value,
+    medios,freq:document.getElementById('m-freq').value,
     estado:document.getElementById('m-estado').value,
     lastRev:toISO(new Date()),
     obs:obs?[{date:hoy(),txt:obs}]:[]
   });
-  save();closeModal();renderAll();
+  await save();closeModal();renderAll();
 }
 
 function showPage(p,btn){
@@ -389,6 +409,7 @@ function showPage(p,btn){
   document.getElementById('page-'+p).classList.add('active');
   if(btn)btn.classList.add('active');
 }
+
 load();
 </script>
 </body>
