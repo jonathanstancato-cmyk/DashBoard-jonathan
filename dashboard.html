@@ -26,16 +26,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .page{display:none}.page.active{display:block}
 .pg-title{font-size:20px;font-weight:700;margin-bottom:2px}
 .pg-sub{font-size:12px;color:#888;margin-bottom:1rem}
+/* STATS */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
 .stat{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px}
 .stat .sl{font-size:11px;color:#888;margin-bottom:4px}
 .stat .sv{font-size:22px;font-weight:700}
 .stat .ss{font-size:11px;color:#aaa;margin-top:2px}
+/* HOY */
 .hoy-section{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:1.25rem}
 .hoy-title{font-size:13px;font-weight:700;margin-bottom:10px}
 .hoy-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0ee;font-size:12px}
 .hoy-item:last-child{border-bottom:none}
-.freq-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+/* BOTONES */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:12px;font-weight:500;cursor:pointer;color:#1a1a1a;transition:background .12s}
 .btn:hover{background:#f5f5f3}
 .btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
@@ -43,46 +45,45 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .btn-sm{padding:4px 10px;font-size:11px}
 .btn-danger{color:#991b1b;border-color:#fca5a5}
 .btn-danger:hover{background:#fef2f2}
-.top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
 .sec-title{font-size:14px;font-weight:700}
-.tarea-card{border:1px solid #e8e8e6;border-radius:10px;margin-bottom:8px;overflow:hidden;transition:all .2s}
-.tarea-card.activa{background:#fff}
-.tarea-card.avanzada{background:#FFFBEB;border-color:#F0C84A}
-.tarea-card.urgente{background:#FEF2F2;border-color:#FCA5A5}
-.tarea-head{display:flex;align-items:center;padding:11px 14px;gap:10px;cursor:pointer;flex-wrap:wrap}
-.tarea-head:hover{filter:brightness(0.97)}
-.t-num{font-size:11px;color:#bbb;font-weight:700;min-width:22px}
-.t-main{flex:1;min-width:120px}
-.t-name{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.revisar-badge{font-size:10px;font-weight:700;background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:99px}
-.t-meta{font-size:11px;color:#888;margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+/* GRID — 5 cols en pantalla grande, responsive para chicas */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1400px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+/* TARJETA */
+.tcard{border:1.5px solid #e8e8e6;border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:all .18s;position:relative;min-height:160px}
+.tcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.1)}
+/* ACTIVA — blanco limpio */
+.tcard.activa{background:#ffffff;border-color:#e0e0de}
+/* AVANZADA — amarillo naranja */
+.tcard.avanzada{background:#FFF3E0;border-color:#FFB300;border-width:2px}
+/* URGENTE — rojo coral fuerte */
+.tcard.urgente{background:#FFEBEE;border-color:#E53935;border-width:2px}
+.tc-estado{font-size:10px;font-weight:700;padding:2px 9px;border-radius:99px;align-self:flex-start}
+.st-activa{background:#f0f0ee;color:#555}
+.st-avanzada{background:#FFB300;color:#fff}
+.st-urgente{background:#E53935;color:#fff}
+.tc-name{font-size:13px;font-weight:700;line-height:1.35;flex:1;color:#1a1a1a}
+.tc-contact{font-size:11px;color:#777;display:flex;flex-direction:column;gap:3px}
+.tc-medios{display:flex;gap:3px;flex-wrap:wrap;margin-top:1px}
 .medio-badge{font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:#f0f0ee;color:#555}
-.freq-badge{font-size:10px;font-weight:500;padding:1px 6px;border-radius:99px}
-.freq-D{background:#dbeafe;color:#1e40af}
-.freq-S{background:#dcfce7;color:#166534}
-.freq-M{background:#fef3c7;color:#92400e}
-.freq-Q{background:#ede9fe;color:#4c1d95}
-.freq-A{background:#fee2e2;color:#991b1b}
-.t-lbl{font-size:10px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.lbl-activa{background:#f0f0ee;color:#555}
-.lbl-avanzada{background:#fef3c7;color:#92400e}
-.lbl-urgente{background:#fee2e2;color:#991b1b}
-.chevron{font-size:18px;color:#ccc;transition:transform .15s;user-select:none}
-.chevron.open{transform:rotate(180deg)}
-.tarea-body{display:none;border-top:1px solid #f0f0ee;padding:12px 14px}
-.tarea-body.open{display:block}
-.obs-list{margin-bottom:10px}
-.obs-item{background:#f9f9f7;border-radius:7px;padding:8px 10px;margin-bottom:5px;font-size:12px;line-height:1.5}
-.obs-date{font-size:10px;color:#aaa;margin-bottom:2px;font-weight:500}
-.obs-add{display:flex;gap:6px;margin-bottom:10px}
-.obs-add input{flex:1;border:1px solid #e0e0e0;border-radius:7px;padding:7px 10px;font-size:12px;background:#fff;outline:none}
-.obs-add input:focus{border-color:#3b82f6}
-.t-foot{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid #f0f0ee}
-.estado-sel{font-size:12px;border:1px solid #ddd;border-radius:7px;padding:5px 8px;background:#fff;cursor:pointer;outline:none}
+.medio-badge.avanzada-bg{background:#FFE082;color:#7a4f00}
+.medio-badge.urgente-bg{background:#FFCDD2;color:#b71c1c}
+.tc-fecha{font-size:11px;font-weight:500;padding:4px 8px;border-radius:7px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tc-fecha.vencida{background:#ffcdd2;color:#b71c1c;font-weight:700}
+.tc-fecha.hoy{background:#ffe082;color:#7a4f00;font-weight:700}
+.tc-fecha.proxima{background:#c8e6c9;color:#1b5e20}
+.tc-fecha.normal{background:#f5f5f3;color:#888}
+.revisar-dot{width:10px;height:10px;border-radius:50%;background:#E53935;position:absolute;top:10px;right:10px;box-shadow:0 0 0 2px #fff}
+/* HISTORIAL */
 .hist-card{background:#fff;border:1px solid #e8e8e6;border-radius:10px;padding:12px 14px;margin-bottom:8px;opacity:0.7}
+/* MODALES */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);display:none;align-items:flex-start;justify-content:center;padding-top:50px;z-index:100}
 .overlay.open{display:flex}
-.mcard{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:18px;width:340px;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.12)}
+.mcard{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:18px;width:340px;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.14)}
 .mcard h3{font-size:15px;font-weight:700;margin-bottom:14px}
 .mf{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
 .mf label{font-size:11px;font-weight:600;color:#555}
@@ -91,54 +92,57 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .check-group{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0}
 .check-item{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;user-select:none}
 .check-item input{width:14px;height:14px;cursor:pointer}
-.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.empty{text-align:center;padding:2.5rem 1rem;color:#aaa;background:#fff;border:1px solid #e8e8e6;border-radius:10px;font-size:13px}
-/* SYNC STATUS */
-.sync-bar{position:fixed;bottom:12px;right:12px;font-size:11px;font-weight:600;padding:5px 12px;border-radius:99px;z-index:200;transition:all .3s}
+.mbtns{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:6px}
+.obs-item{background:#f9f9f7;border-radius:7px;padding:8px 10px;margin-bottom:5px;font-size:12px;line-height:1.5}
+.obs-date{font-size:10px;color:#aaa;margin-bottom:2px;font-weight:500}
+.obs-add{display:flex;gap:6px;margin-bottom:10px}
+.obs-add input{flex:1;border:1px solid #e0e0e0;border-radius:7px;padding:7px 10px;font-size:12px;background:#fff;outline:none}
+.obs-add input:focus{border-color:#3b82f6}
+.estado-sel{font-size:12px;border:1px solid #ddd;border-radius:7px;padding:5px 8px;background:#fff;cursor:pointer;outline:none}
+.divider{border:none;border-top:1px solid #f0f0ee;margin:10px 0}
+.empty{text-align:center;padding:2.5rem;color:#aaa;font-size:13px;grid-column:1/-1}
+/* SYNC */
+.sync-bar{position:fixed;bottom:12px;right:12px;font-size:11px;font-weight:600;padding:5px 14px;border-radius:99px;z-index:200;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
 .sync-bar.ok{background:#dcfce7;color:#166534}
 .sync-bar.saving{background:#fef3c7;color:#92400e}
 .sync-bar.error{background:#fee2e2;color:#991b1b}
-@media(max-width:580px){.sb{width:160px}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <div class="da">
 <div class="sb">
-  <div class="sb-logo">
-    <div class="lg">Winflex</div>
-    <div class="ls">Panel de Jonathan</div>
-  </div>
+  <div class="sb-logo"><div class="lg">Winflex</div><div class="ls">Panel de Jonathan</div></div>
   <div class="sb-date" id="sb-date"></div>
   <div class="sb-section">Tareas</div>
   <button class="sb-item active" onclick="showPage('hoy',this)">📅 Hoy <span class="sb-cnt red" id="cnt-hoy">0</span></button>
   <button class="sb-item" onclick="showPage('activas',this)">📋 Todas las tareas <span class="sb-cnt" id="cnt-activas">0</span></button>
   <button class="sb-item" onclick="showPage('historial',this)">✅ Historial <span class="sb-cnt green" id="cnt-hist">0</span></button>
-  <div class="sb-footer">
-    <strong>Jonathan</strong>
-    Jefe de fábrica · Winflex
-  </div>
+  <div class="sb-footer"><strong>Jonathan</strong>Jefe de fábrica · Winflex</div>
 </div>
+
 <div class="main">
   <div id="page-hoy" class="page active">
     <div class="pg-title">Buen día, Jonathan 👋</div>
     <div class="pg-sub" id="fecha-hoy"></div>
     <div class="stats" id="dash-stats"></div>
     <div class="hoy-section">
-      <div class="hoy-title">📅 Tareas a revisar hoy</div>
+      <div class="hoy-title">📅 Tareas a revisar hoy o vencidas</div>
       <div id="hoy-list"></div>
     </div>
     <div class="top-row">
       <div class="sec-title">Todas las tareas activas</div>
-      <button class="btn btn-primary" onclick="openModal()">+ Nueva tarea</button>
+      <button class="btn btn-primary" onclick="openModal(null)">+ Nueva tarea</button>
     </div>
-    <div id="hoy-all"></div>
+    <div class="grid" id="hoy-all"></div>
   </div>
+
   <div id="page-activas" class="page">
     <div class="pg-title">Todas las tareas</div>
     <div class="pg-sub">Activas y en progreso</div>
-    <div class="top-row"><div></div><button class="btn btn-primary" onclick="openModal()">+ Nueva tarea</button></div>
-    <div id="list-activas"></div>
+    <div class="top-row"><div></div><button class="btn btn-primary" onclick="openModal(null)">+ Nueva tarea</button></div>
+    <div class="grid" id="list-activas"></div>
   </div>
+
   <div id="page-historial" class="page">
     <div class="pg-title">Historial</div>
     <div class="pg-sub">Registro completo de tareas finalizadas</div>
@@ -149,30 +153,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 
 <div class="sync-bar ok" id="sync-bar">✅ Sincronizado</div>
 
-<div class="overlay" id="overlay">
+<!-- MODAL NUEVA/EDITAR -->
+<div class="overlay" id="ov-new">
   <div class="mcard">
-    <h3>Nueva tarea</h3>
-    <div class="mf"><label>Título de la tarea</label><input id="m-title" placeholder="ej: Revisión laminadora"></div>
+    <h3 id="modal-title">Nueva tarea</h3>
+    <div class="mf"><label>Título</label><input id="m-title" placeholder="ej: Revisión laminadora"></div>
     <div class="mf"><label>Contacto / Responsable</label><input id="m-contact" placeholder="ej: Agustín"></div>
     <div class="mf"><label>Teléfono</label><input id="m-tel" type="tel" placeholder="ej: 11-1234-5678"></div>
     <div class="mf">
-      <label>Medio de contacto (podés elegir varios)</label>
+      <label>Medio de contacto</label>
       <div class="check-group">
         <label class="check-item"><input type="checkbox" value="📞 Llamado" class="m-medio"> 📞 Llamado</label>
         <label class="check-item"><input type="checkbox" value="💬 WhatsApp" class="m-medio"> 💬 WhatsApp</label>
         <label class="check-item"><input type="checkbox" value="📧 Mail" class="m-medio"> 📧 Mail</label>
       </div>
     </div>
-    <div class="mf"><label>Frecuencia de revisión</label>
-      <select id="m-freq">
-        <option value="D">📅 Diaria</option>
-        <option value="S" selected>📅 Semanal</option>
-        <option value="Q">📅 Quincenal</option>
-        <option value="M">📅 Mensual</option>
-        <option value="A">📅 Anual</option>
+    <div class="mf"><label>Fecha de revisión</label><input type="date" id="m-fecha"></div>
+    <div class="mf"><label>Se repite cada</label>
+      <select id="m-repeat">
+        <option value="">No se repite</option>
+        <option value="1">Todos los días</option>
+        <option value="7">Cada semana</option>
+        <option value="15">Cada 15 días</option>
+        <option value="30">Cada mes</option>
+        <option value="90">Cada 3 meses</option>
+        <option value="365">Cada año</option>
       </select>
     </div>
-    <div class="mf"><label>Observación inicial</label><textarea id="m-obs" rows="2" placeholder="Descripción de la tarea..."></textarea></div>
     <div class="mf"><label>Estado</label>
       <select id="m-estado">
         <option value="activa">⬜ Activa</option>
@@ -180,28 +187,55 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
         <option value="urgente">🔴 Urgente</option>
       </select>
     </div>
+    <div class="mf"><label>Observación inicial</label><textarea id="m-obs" rows="2" placeholder="Descripción de la tarea..."></textarea></div>
     <div class="mbtns">
-      <button class="btn btn-sm" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-sm btn-primary" onclick="saveTask()">Guardar</button>
+      <button class="btn btn-sm btn-danger" id="btn-del" style="display:none" onclick="eliminarEdit()">🗑 Eliminar</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" onclick="closeOverlay('ov-new')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="saveTask()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALLE -->
+<div class="overlay" id="ov-det">
+  <div class="mcard">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <div style="flex:1;font-size:15px;font-weight:700" id="det-title"></div>
+      <button class="btn btn-sm" onclick="editarDesdeDetalle()">✏️ Editar</button>
+      <button class="btn btn-sm" onclick="closeOverlay('ov-det')">✕</button>
+    </div>
+    <div id="det-info" style="font-size:12px;color:#777;margin-bottom:10px;display:flex;flex-direction:column;gap:5px"></div>
+    <div class="divider"></div>
+    <div style="font-size:12px;font-weight:600;margin-bottom:6px">Observaciones</div>
+    <div id="det-obs"></div>
+    <div class="obs-add">
+      <input id="det-obs-input" placeholder="Agregar observación o avance..." onkeydown="if(event.key==='Enter')addObsDet()">
+      <button class="btn btn-sm btn-primary" onclick="addObsDet()">+ Agregar</button>
+    </div>
+    <div class="divider"></div>
+    <div class="mbtns">
+      <select class="estado-sel" id="det-estado-sel" onchange="cambiarEstadoDet(this.value)">
+        <option value="activa">⬜ Activa</option>
+        <option value="avanzada">🟡 Avanzada</option>
+        <option value="urgente">🔴 Urgente</option>
+        <option value="finalizada">✅ Finalizada</option>
+      </select>
+      <button class="btn btn-sm" onclick="closeOverlay('ov-det')">Cerrar</button>
     </div>
   </div>
 </div>
 
 <script>
-const BIN_ID = '6a60e0adf5f4af5e29b176e4';
-const API_KEY = '$2a$10$SJcqdPu.4ghTV1pUwMBiOOaIfLYMCMIYFs2n87WGXI.xAQUCqxsgy';
-const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
-const HEADERS = {'Content-Type':'application/json','X-Master-Key':API_KEY,'X-Bin-Meta':false};
+const BIN_ID='6a60e0adf5f4af5e29b176e4';
+const API_KEY='$2a$10$SJcqdPu.4ghTV1pUwMBiOOaIfLYMCMIYFs2n87WGXI.xAQUCqxsgy';
+const API_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const HEADERS={'Content-Type':'application/json','X-Master-Key':API_KEY,'X-Bin-Meta':false};
 
-const FREQ_LABEL={D:'Diaria',S:'Semanal',M:'Mensual',Q:'Quincenal',A:'Anual'};
-const FREQ_DAYS={D:1,S:7,M:30,Q:15,A:365};
-let tareas=[], openId=null, saving=false;
+let tareas=[], detId=null, _editId=null, saving=false;
 
-function syncBar(state,msg){
-  const el=document.getElementById('sync-bar');
-  el.className='sync-bar '+state;
-  el.textContent=msg;
-}
+function syncBar(state,msg){const el=document.getElementById('sync-bar');el.className='sync-bar '+state;el.textContent=msg;}
 
 async function load(){
   syncBar('saving','⏳ Cargando...');
@@ -212,7 +246,7 @@ async function load(){
     syncBar('ok','✅ Sincronizado');
   }catch(e){
     syncBar('error','❌ Sin conexión');
-    try{tareas=JSON.parse(localStorage.getItem('wf_v3_tar')||'[]');}catch(e2){tareas=[];}
+    try{tareas=JSON.parse(localStorage.getItem('wf_fin_tar')||'[]');}catch(e2){tareas=[];}
   }
   const now=new Date();
   document.getElementById('fecha-hoy').textContent=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -221,38 +255,44 @@ async function load(){
 }
 
 async function save(){
-  if(saving)return;
-  saving=true;
+  if(saving)return;saving=true;
   syncBar('saving','💾 Guardando...');
   try{
     await fetch(API_URL,{method:'PUT',headers:HEADERS,body:JSON.stringify(tareas)});
-    localStorage.setItem('wf_v3_tar',JSON.stringify(tareas));
+    localStorage.setItem('wf_fin_tar',JSON.stringify(tareas));
     syncBar('ok','✅ Sincronizado');
   }catch(e){
     syncBar('error','❌ Error al guardar');
-    localStorage.setItem('wf_v3_tar',JSON.stringify(tareas));
+    localStorage.setItem('wf_fin_tar',JSON.stringify(tareas));
   }
   saving=false;
 }
 
-// Auto-refresh cada 30 segundos para ver cambios del jefe
 setInterval(async()=>{
   try{
     const r=await fetch(API_URL,{headers:HEADERS});
     const d=await r.json();
     const nuevas=Array.isArray(d)?d:(d.tareas||[]);
-    if(JSON.stringify(nuevas)!==JSON.stringify(tareas)){
-      tareas=nuevas;
-      renderAll();
-      syncBar('ok','✅ Actualizado');
-    }
+    if(JSON.stringify(nuevas)!==JSON.stringify(tareas)){tareas=nuevas;renderAll();syncBar('ok','✅ Actualizado');}
   }catch(e){}
 },30000);
 
 function hoy(){return new Date().toLocaleDateString('es-AR')}
 function toISO(d){if(typeof d==='string')return d;return d.toISOString().split('T')[0]}
-function daysSince(iso){const d=new Date(iso+'T12:00:00');const h=new Date();h.setHours(0,0,0,0);return Math.floor((h-d)/86400000);}
-function debeRevisarHoy(t){if(!t.lastRev)return true;return daysSince(t.lastRev)>=(FREQ_DAYS[t.freq||'S']);}
+function hoyISO(){return toISO(new Date())}
+function diasHasta(iso){if(!iso)return null;const d=new Date(iso+'T12:00:00');const h=new Date();h.setHours(0,0,0,0);return Math.floor((d-h)/86400000);}
+function repeatLabel(r){return r==1?'día':r==7?'semana':r==15?'15 días':r==30?'mes':r==90?'3 meses':r==365?'año':null;}
+
+function estadoFecha(iso){
+  const dias=diasHasta(iso);
+  if(dias===null)return{cls:'normal',txt:'Sin fecha'};
+  if(dias<0)return{cls:'vencida',txt:`⚠ Vencida hace ${Math.abs(dias)}d`};
+  if(dias===0)return{cls:'hoy',txt:'📅 Hoy'};
+  if(dias<=3)return{cls:'hoy',txt:`📅 En ${dias} día${dias>1?'s':''}`};
+  return{cls:'proxima',txt:'📅 '+new Date(iso+'T12:00:00').toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'2-digit'})};
+}
+
+function debeRevisarHoy(t){if(!t.fecha)return false;return diasHasta(t.fecha)<=0;}
 
 function renderAll(){
   const activas=tareas.filter(t=>t.estado!=='finalizada');
@@ -263,65 +303,43 @@ function renderAll(){
   document.getElementById('cnt-hist').textContent=fin.length;
   document.getElementById('dash-stats').innerHTML=`
     <div class="stat"><div class="sl">Tareas activas</div><div class="sv">${activas.length}</div><div class="ss">en curso</div></div>
-    <div class="stat"><div class="sl">A revisar hoy</div><div class="sv" style="color:#991b1b">${revisar.length}</div><div class="ss">según frecuencia</div></div>
-    <div class="stat"><div class="sl">Finalizadas</div><div class="sv" style="color:#166534">${fin.length}</div><div class="ss">en historial</div></div>
+    <div class="stat"><div class="sl">A revisar hoy</div><div class="sv" style="color:#C62828">${revisar.length}</div><div class="ss">vencidas o de hoy</div></div>
+    <div class="stat"><div class="sl">Finalizadas</div><div class="sv" style="color:#2e7d32">${fin.length}</div><div class="ss">en historial</div></div>
   `;
   const hoyList=document.getElementById('hoy-list');
   if(!revisar.length){hoyList.innerHTML='<div style="font-size:12px;color:#888;padding:6px 0">🎉 No tenés tareas pendientes de revisión hoy.</div>';}
   else{hoyList.innerHTML=revisar.map(t=>{
-    const dias=daysSince(t.lastRev||toISO(new Date()));
+    const ef=estadoFecha(t.fecha);
     return`<div class="hoy-item">
-      <div class="freq-dot" style="background:${t.estado==='urgente'?'#ef4444':t.estado==='avanzada'?'#f59e0b':'#3b82f6'}"></div>
-      <div style="flex:1"><span style="font-weight:600">${t.title}</span> <span style="color:#aaa">· ${t.contact}</span></div>
-      <span class="freq-badge freq-${t.freq}">${FREQ_LABEL[t.freq]}</span>
-      <span style="font-size:10px;color:#bbb">Hace ${dias}d</span>
+      <div style="width:9px;height:9px;border-radius:50%;background:${t.estado==='urgente'?'#E53935':t.estado==='avanzada'?'#FFB300':'#3b82f6'};flex-shrink:0"></div>
+      <div style="flex:1"><strong>${t.title}</strong> <span style="color:#aaa">· ${t.contact}</span></div>
+      <span class="tc-fecha ${ef.cls}" style="font-size:10px">${ef.txt}</span>
     </div>`;
   }).join('');}
-  renderCards('hoy-all',activas);
-  renderCards('list-activas',activas);
+  renderGrid('hoy-all',activas);
+  renderGrid('list-activas',activas);
   renderHist();
 }
 
-function renderCards(id,lista){
+function renderGrid(id,lista){
   const cont=document.getElementById(id);
   if(!lista.length){cont.innerHTML='<div class="empty">No hay tareas activas.<br><small>Usá "+ Nueva tarea" para agregar.</small></div>';return;}
-  cont.innerHTML=lista.map((t,i)=>{
-    const isOpen=openId===t.id;
-    const stLbl=t.estado==='urgente'?'lbl-urgente':t.estado==='avanzada'?'lbl-avanzada':'lbl-activa';
-    const stTxt=t.estado==='urgente'?'🔴 Urgente':t.estado==='avanzada'?'🟡 Avanzada':'⬜ Activa';
+  cont.innerHTML=lista.map(t=>{
+    const ef=estadoFecha(t.fecha);
     const rev=debeRevisarHoy(t);
-    return`<div class="tarea-card ${t.estado}">
-      <div class="tarea-head" onclick="toggleCard('${t.id}')">
-        <div class="t-num">#${i+1}</div>
-        <div class="t-main">
-          <div class="t-name">${t.title}${rev?'<span class="revisar-badge">Revisar hoy</span>':''}</div>
-          <div class="t-meta">
-            ${(t.medios||[]).map(m=>`<span class="medio-badge">${m}</span>`).join('')}
-            <span>${t.contact}${t.tel?' · '+t.tel:''}</span>
-            <span class="freq-badge freq-${t.freq||'S'}">${FREQ_LABEL[t.freq||'S']}</span>
-          </div>
-        </div>
-        <span class="t-lbl ${stLbl}">${stTxt}</span>
-        <span class="chevron${isOpen?' open':''}">&#8964;</span>
+    const stLbl=t.estado==='urgente'?'st-urgente':t.estado==='avanzada'?'st-avanzada':'st-activa';
+    const stTxt=t.estado==='urgente'?'🔴 Urgente':t.estado==='avanzada'?'🟡 Avanzada':'⬜ Activa';
+    const medioBg=t.estado==='urgente'?'urgente-bg':t.estado==='avanzada'?'avanzada-bg':'';
+    const rl=repeatLabel(t.repeat);
+    return`<div class="tcard ${t.estado}" onclick="openDet('${t.id}')">
+      ${rev?'<div class="revisar-dot" title="Revisar hoy"></div>':''}
+      <span class="tc-estado ${stLbl}">${stTxt}</span>
+      <div class="tc-name">${t.title}</div>
+      <div class="tc-contact">
+        <span>${t.contact}${t.tel?' · '+t.tel:''}</span>
+        <div class="tc-medios">${(t.medios||[]).map(m=>`<span class="medio-badge ${medioBg}">${m}</span>`).join('')}</div>
       </div>
-      ${isOpen?`<div class="tarea-body open">
-        <div class="obs-list">
-          ${t.obs&&t.obs.length?t.obs.map(o=>`<div class="obs-item"><div class="obs-date">${o.date}</div>${o.txt}</div>`).join(''):'<p style="font-size:12px;color:#aaa;margin-bottom:6px">Sin observaciones todavía.</p>'}
-        </div>
-        <div class="obs-add">
-          <input id="obs-${t.id}" placeholder="Agregar observación o avance..." onkeydown="if(event.key==='Enter')addObs('${t.id}')">
-          <button class="btn btn-sm btn-primary" onclick="addObs('${t.id}')">+ Agregar</button>
-        </div>
-        <div class="t-foot">
-          <select class="estado-sel" onchange="cambiarEstado('${t.id}',this.value)" onclick="event.stopPropagation()">
-            <option value="activa"${t.estado==='activa'?' selected':''}>⬜ Activa</option>
-            <option value="avanzada"${t.estado==='avanzada'?' selected':''}>🟡 Avanzada</option>
-            <option value="urgente"${t.estado==='urgente'?' selected':''}>🔴 Urgente</option>
-            <option value="finalizada">✅ Finalizada</option>
-          </select>
-          <button class="btn btn-sm btn-danger" onclick="eliminar('${t.id}')">🗑 Eliminar</button>
-        </div>
-      </div>`:''}
+      <div class="tc-fecha ${ef.cls}">${ef.txt}${rl?` <span style="opacity:.75;font-size:10px">↻ c/${rl}</span>`:''}</div>
     </div>`;
   }).join('');
 }
@@ -332,13 +350,13 @@ function renderHist(){
   if(!fin.length){list.innerHTML='<div class="empty">No hay tareas finalizadas todavía.</div>';return;}
   list.innerHTML=fin.map(t=>`
     <div class="hist-card">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
         <span style="font-size:13px;font-weight:600;text-decoration:line-through;color:#aaa">${t.title}</span>
         <span style="font-size:10px;font-weight:700;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:99px">✅ Finalizada</span>
         <button class="btn btn-sm" style="margin-left:auto" onclick="reabrir('${t.id}')">Reabrir</button>
       </div>
-      <div style="font-size:11px;color:#999;margin-bottom:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-        ${(t.medios||[]).map(m=>`<span class="medio-badge">${m}</span>`).join('')}
+      <div style="font-size:11px;color:#999;margin-bottom:4px;display:flex;gap:5px;flex-wrap:wrap">
+        ${(t.medios||[]).map(m=>`<span style="font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:#f0f0ee;color:#555">${m}</span>`).join('')}
         <span>${t.contact}${t.tel?' · '+t.tel:''}</span>
       </div>
       ${t.obs&&t.obs.length?`<div style="font-size:12px;color:#555;font-style:italic">"${t.obs[t.obs.length-1].txt}"</div>`:''}
@@ -347,27 +365,83 @@ function renderHist(){
     </div>`).join('');
 }
 
-function toggleCard(id){openId=openId===id?null:id;renderAll();}
-
-async function addObs(id){
-  const inp=document.getElementById('obs-'+id);
-  const txt=(inp?.value||'').trim();if(!txt)return;
-  const t=tareas.find(x=>x.id===id);
-  if(t){t.obs=t.obs||[];t.obs.push({date:hoy(),txt});t.lastRev=toISO(new Date());await save();renderAll();}
+function openDet(id){
+  detId=id;
+  const t=tareas.find(x=>x.id===id);if(!t)return;
+  document.getElementById('det-title').textContent=t.title;
+  const ef=estadoFecha(t.fecha);
+  const rl=repeatLabel(t.repeat);
+  document.getElementById('det-info').innerHTML=`
+    <span>📞 ${t.contact}${t.tel?' · '+t.tel:''}</span>
+    <span>${(t.medios||[]).join(' · ')||'Sin medio especificado'}</span>
+    <span class="tc-fecha ${ef.cls}" style="align-self:flex-start">${ef.txt}${rl?' · ↻ Cada '+rl:' · Sin repetición'}</span>
+  `;
+  document.getElementById('det-obs').innerHTML=t.obs&&t.obs.length?
+    t.obs.map(o=>`<div class="obs-item"><div class="obs-date">${o.date}</div>${o.txt}</div>`).join(''):
+    '<p style="font-size:12px;color:#aaa;margin-bottom:8px">Sin observaciones todavía.</p>';
+  document.getElementById('det-obs-input').value='';
+  document.getElementById('det-estado-sel').value=t.estado;
+  document.getElementById('ov-det').classList.add('open');
 }
 
-async function cambiarEstado(id,val){
-  const t=tareas.find(x=>x.id===id);
+async function addObsDet(){
+  const inp=document.getElementById('det-obs-input');
+  const txt=inp.value.trim();if(!txt)return;
+  const t=tareas.find(x=>x.id===detId);
   if(t){
-    t.estado=val;
-    if(val==='finalizada'){t.obs=t.obs||[];t.obs.push({date:hoy(),txt:'✅ Tarea marcada como finalizada.'});}
-    await save();openId=null;renderAll();
+    t.obs=t.obs||[];
+    t.obs.push({date:hoy(),txt});
+    if(t.repeat&&t.fecha){
+      const d=new Date(t.fecha+'T12:00:00');
+      d.setDate(d.getDate()+parseInt(t.repeat));
+      t.fecha=toISO(d);
+    }
+    await save();openDet(detId);renderAll();
   }
 }
 
-async function eliminar(id){
+async function cambiarEstadoDet(val){
+  const t=tareas.find(x=>x.id===detId);
+  if(t){t.estado=val;if(val==='finalizada'){t.obs=t.obs||[];t.obs.push({date:hoy(),txt:'✅ Tarea marcada como finalizada.'});}
+  await save();closeOverlay('ov-det');renderAll();}
+}
+
+function editarDesdeDetalle(){closeOverlay('ov-det');openModal(detId);}
+
+function openModal(id){
+  _editId=id;
+  const t=id?tareas.find(x=>x.id===id):null;
+  document.getElementById('modal-title').textContent=t?'Editar tarea':'Nueva tarea';
+  document.getElementById('m-title').value=t?t.title:'';
+  document.getElementById('m-contact').value=t?t.contact:'';
+  document.getElementById('m-tel').value=t?t.tel:'';
+  document.getElementById('m-fecha').value=t?t.fecha:hoyISO();
+  document.getElementById('m-repeat').value=t?t.repeat||'':'';
+  document.getElementById('m-estado').value=t?t.estado:'activa';
+  document.getElementById('m-obs').value='';
+  document.getElementById('btn-del').style.display=t?'inline-flex':'none';
+  document.querySelectorAll('.m-medio').forEach(c=>c.checked=t&&t.medios?t.medios.includes(c.value):false);
+  document.getElementById('ov-new').classList.add('open');
+  setTimeout(()=>document.getElementById('m-title').focus(),50);
+}
+
+async function saveTask(){
+  const title=document.getElementById('m-title').value.trim();
+  if(!title){alert('Ingresá el título de la tarea');return;}
+  const medios=[...document.querySelectorAll('.m-medio:checked')].map(c=>c.value);
+  const obs=document.getElementById('m-obs').value.trim();
+  const obj={title,contact:document.getElementById('m-contact').value,tel:document.getElementById('m-tel').value,
+    medios,fecha:document.getElementById('m-fecha').value,repeat:parseInt(document.getElementById('m-repeat').value)||0,
+    estado:document.getElementById('m-estado').value};
+  if(_editId){Object.assign(tareas.find(t=>t.id===_editId),obj);}
+  else{tareas.unshift({id:'t'+Date.now(),...obj,obs:obs?[{date:hoy(),txt:obs}]:[]});}
+  await save();closeOverlay('ov-new');renderAll();
+}
+
+async function eliminarEdit(){
   if(!confirm('¿Eliminar esta tarea?'))return;
-  tareas=tareas.filter(t=>t.id!==id);openId=null;await save();renderAll();
+  tareas=tareas.filter(t=>t.id!==_editId);
+  await save();closeOverlay('ov-new');renderAll();
 }
 
 async function reabrir(id){
@@ -375,33 +449,9 @@ async function reabrir(id){
   if(t){t.estado='activa';await save();renderAll();}
 }
 
-function openModal(){
-  ['m-title','m-contact','m-tel','m-obs'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('m-freq').value='S';
-  document.getElementById('m-estado').value='activa';
-  document.querySelectorAll('.m-medio').forEach(c=>c.checked=false);
-  document.getElementById('overlay').classList.add('open');
-  setTimeout(()=>document.getElementById('m-title').focus(),50);
-}
-function closeModal(){document.getElementById('overlay').classList.remove('open');}
-document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
-
-async function saveTask(){
-  const title=document.getElementById('m-title').value.trim();
-  if(!title){alert('Ingresá el título de la tarea');return;}
-  const medios=[...document.querySelectorAll('.m-medio:checked')].map(c=>c.value);
-  const obs=document.getElementById('m-obs').value.trim();
-  tareas.unshift({
-    id:'t'+Date.now(),title,
-    contact:document.getElementById('m-contact').value,
-    tel:document.getElementById('m-tel').value,
-    medios,freq:document.getElementById('m-freq').value,
-    estado:document.getElementById('m-estado').value,
-    lastRev:toISO(new Date()),
-    obs:obs?[{date:hoy(),txt:obs}]:[]
-  });
-  await save();closeModal();renderAll();
-}
+function closeOverlay(id){document.getElementById(id).classList.remove('open');}
+document.getElementById('ov-new').addEventListener('click',function(e){if(e.target===this)closeOverlay('ov-new');});
+document.getElementById('ov-det').addEventListener('click',function(e){if(e.target===this)closeOverlay('ov-det');});
 
 function showPage(p,btn){
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
@@ -409,7 +459,6 @@ function showPage(p,btn){
   document.getElementById('page-'+p).classList.add('active');
   if(btn)btn.classList.add('active');
 }
-
 load();
 </script>
 </body>
