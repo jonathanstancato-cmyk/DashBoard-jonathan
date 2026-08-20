@@ -102,10 +102,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 .divider{border:none;border-top:1px solid #f0f0ee;margin:10px 0}
 .empty{text-align:center;padding:2.5rem;color:#aaa;font-size:13px;grid-column:1/-1}
 /* SYNC */
-.sync-bar{position:fixed;bottom:12px;right:12px;font-size:11px;font-weight:600;padding:5px 14px;border-radius:99px;z-index:200;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-.sync-bar.ok{background:#dcfce7;color:#166534}
-.sync-bar.saving{background:#fef3c7;color:#92400e}
-.sync-bar.error{background:#fee2e2;color:#991b1b}
+
 </style>
 </head>
 <body>
@@ -151,7 +148,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 </div>
 </div>
 
-<div class="sync-bar ok" id="sync-bar">✅ Sincronizado</div>
+
 
 <!-- MODAL NUEVA/EDITAR -->
 <div class="overlay" id="ov-new">
@@ -228,14 +225,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
 </div>
 
 <script>
-const BIN_ID='6a60e0adf5f4af5e29b176e4';
-const API_KEY='$2a$10$SJcqdPu.4ghTV1pUwMBiOOaIfLYMCMIYFs2n87WGXI.xAQUCqxsgy';
-const API_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
-const HEADERS={'Content-Type':'application/json','X-Master-Key':API_KEY,'X-Bin-Meta':false};
+
 
 let tareas=[], detId=null, _editId=null, saving=false;
 
-function syncBar(state,msg){const el=document.getElementById('sync-bar');el.className='sync-bar '+state;el.textContent=msg;}
+
 
 async function load(){
   syncBar('saving','⏳ Cargando...');
@@ -384,7 +378,7 @@ function openDet(id){
   document.getElementById('ov-det').classList.add('open');
 }
 
-async function addObsDet(){
+function addObsDet(){
   const inp=document.getElementById('det-obs-input');
   const txt=inp.value.trim();if(!txt)return;
   const t=tareas.find(x=>x.id===detId);
@@ -396,14 +390,14 @@ async function addObsDet(){
       d.setDate(d.getDate()+parseInt(t.repeat));
       t.fecha=toISO(d);
     }
-    await save();openDet(detId);renderAll();
+    save();openDet(detId);renderAll();
   }
 }
 
-async function cambiarEstadoDet(val){
+function cambiarEstadoDet(val){
   const t=tareas.find(x=>x.id===detId);
   if(t){t.estado=val;if(val==='finalizada'){t.obs=t.obs||[];t.obs.push({date:hoy(),txt:'✅ Tarea marcada como finalizada.'});}
-  await save();closeOverlay('ov-det');renderAll();}
+  save();closeOverlay('ov-det');renderAll();}
 }
 
 function editarDesdeDetalle(){closeOverlay('ov-det');openModal(detId);}
@@ -425,7 +419,7 @@ function openModal(id){
   setTimeout(()=>document.getElementById('m-title').focus(),50);
 }
 
-async function saveTask(){
+function saveTask(){
   const title=document.getElementById('m-title').value.trim();
   if(!title){alert('Ingresá el título de la tarea');return;}
   const medios=[...document.querySelectorAll('.m-medio:checked')].map(c=>c.value);
@@ -435,18 +429,18 @@ async function saveTask(){
     estado:document.getElementById('m-estado').value};
   if(_editId){Object.assign(tareas.find(t=>t.id===_editId),obj);}
   else{tareas.unshift({id:'t'+Date.now(),...obj,obs:obs?[{date:hoy(),txt:obs}]:[]});}
-  await save();closeOverlay('ov-new');renderAll();
+  save();closeOverlay('ov-new');renderAll();
 }
 
-async function eliminarEdit(){
+function eliminarEdit(){
   if(!confirm('¿Eliminar esta tarea?'))return;
   tareas=tareas.filter(t=>t.id!==_editId);
-  await save();closeOverlay('ov-new');renderAll();
+  save();closeOverlay('ov-new');renderAll();
 }
 
-async function reabrir(id){
+function reabrir(id){
   const t=tareas.find(x=>x.id===id);
-  if(t){t.estado='activa';await save();renderAll();}
+  if(t){t.estado='activa';save();renderAll();}
 }
 
 function closeOverlay(id){document.getElementById(id).classList.remove('open');}
